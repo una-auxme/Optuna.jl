@@ -63,7 +63,7 @@ For further information see the [JournalFileBackend](https://optuna.readthedocs.
 - `file_path::String`: Path of file to persist the log to.
 
 ## Keyword Arguments
-- `lock_obj::Union{Nothing,BaseJournalFileLock}=nothing`: Lock object for process exclusivity. An instance of [JournalFileSymlinkLock](@ref) and [JournalFileOpenLock](@ref) can be passed.
+- `lock_obj::Union{Nothing,BaseJournalFileLock}=nothing`: Lock object for process exclusivity. An instance of [`JournalFileSymlinkLock`](@ref) and [`JournalFileOpenLock`](@ref) can be passed.
 """
 struct JournalFileBackend <: BaseJournalBackend
     backend::Any

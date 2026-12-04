@@ -36,7 +36,7 @@ For further information see the [create_study](https://optuna.readthedocs.io/en/
 - `load_if_exists::Bool=true`: If true, load the study if it already exists.
 
 ## Returns
-- `Study`: The created or loaded study. (see [Study](@ref))
+- `Study`: The created or loaded study. (see [`Study`](@ref))
 """
 function Study(
     study_name::String,
@@ -102,7 +102,7 @@ For further information see the [load_study](https://optuna.readthedocs.io/en/st
 - `sampler::Union{Nothing,BaseSampler}=nothing`: Sampler to use for the study. (see [Sampler](@ref))
 - `pruner::Union{Nothing,BasePruner}=nothing`: Pruner to use for the study. (see [Pruner](@ref))
 ## Returns
-- `Study`: The loaded study. (see [Study](@ref))
+- `Study`: The loaded study. (see [`Study`](@ref))
 """
 function load_study(
     study_name::String,
@@ -178,13 +178,13 @@ Wrapper for the Optuna `ask` function. For further information see the [ask](htt
 This function is safe for multithreading.
 
 ## Arguments
-- `study::Study`: The study to ask the trial from. (see [Study](@ref))
+- `study::Study`: The study to ask the trial from. (see [`Study`](@ref))
 
 ## Keywords
 - `multithreading::Bool=Threads.nthreads() > 1` if multithreading is used, default is automatically detected (`true` if more than one thread is available)
 
 ## Returns
-- `Trial`: The new trial. (see [Trial](@ref))
+- `Trial`: The new trial. (see [`Trial`](@ref))
 """
 function ask(study::Study; multithreading::Bool=Threads.nthreads() > 1)
     if multithreading
@@ -222,12 +222,12 @@ end
         prune::Bool=false,
 ) where {T<:AbstractFloat}
 
-Tell the study about the result of a trial. This is the proper way to complete a trial created with the [ask](@ref) function.
+Tell the study about the result of a trial. This is the proper way to complete a trial created with the [`ask`](@ref) function.
 For further information see the [tell](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.study.Study.html#optuna.study.Study.tell) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to report the trial to. (see [Study](@ref))
-- `trial::Trial`: The trial which was completed. (see [Trial](@ref))
+- `study::Study`: The study to report the trial to. (see [`Study`](@ref))
+- `trial::Trial`: The trial which was completed. (see [`Trial`](@ref))
 - `score::Union{Nothing,T,Vector{T}}=nothing`: The score of the trial. If `nothing`, the trial is pruned.
 - `prune::Bool=false`: If true, the trial is pruned.
 """
@@ -287,15 +287,15 @@ Get the best trial of the study. Only valid for single-objective studies.
 For further information see the [best_trial](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.study.Study.html#optuna.study.Study.best_trial) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to get the best trial from. (see [Study](@ref))
+- `study::Study`: The study to get the best trial from. (see [`Study`](@ref))
 
 ## Returns
-- `Trial`: The best trial. (see [Trial](@ref))
+- `Trial`: The best trial. (see [`Trial`](@ref))
 """
 function best_trial(study::Study)
     pyconvert(Int, study.study.directions.__len__()) > 1 && error(
         "best_trial() is not defined for multi-objective studies. " *
-        "Use best_trials() to get the Pareto front trials.",
+            "Use best_trials() to get the Pareto front trials.",
     )
     return Trial{false}(study.study.best_trial)
 end
@@ -309,7 +309,7 @@ Get the best parameters of the study. Only valid for single-objective studies.
 For further information see the [best_params](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.study.Study.html#optuna.study.Study.best_params) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to get the best parameters from. (see [Study](@ref))
+- `study::Study`: The study to get the best parameters from. (see [`Study`](@ref))
 
 ## Returns
 - `Dict{String,Any}`: The best parameters.
@@ -317,7 +317,7 @@ For further information see the [best_params](https://optuna.readthedocs.io/en/s
 function best_params(study::Study)
     pyconvert(Int, study.study.directions.__len__()) > 1 && error(
         "best_params() is not defined for multi-objective studies. " *
-        "Use best_params_all() to get the parameters for all Pareto front trials.",
+            "Use best_params_all() to get the parameters for all Pareto front trials.",
     )
     return pyconvert(Dict{String,Any}, study.study.best_params)
 end
@@ -329,7 +329,7 @@ Return the parameter dictionaries for every Pareto-optimal trial.
 For single-objective studies this wraps the single best trial's parameters in a vector.
 
 ## Arguments
-- `study::Study`: The study to query. (see [Study](@ref))
+- `study::Study`: The study to query. (see [`Study`](@ref))
 
 ## Returns
 - `Vector{Dict{String,Any}}`: One dictionary per Pareto-optimal trial.
@@ -347,7 +347,7 @@ Get the best objective value of the study. Only valid for single-objective studi
 For further information see the [best_value](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.study.Study.html#optuna.study.Study.best_value) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to get the best objective value from. (see [Study](@ref))
+- `study::Study`: The study to get the best objective value from. (see [`Study`](@ref))
 
 ## Returns
 - `Float64`: The best objective value.
@@ -355,7 +355,7 @@ For further information see the [best_value](https://optuna.readthedocs.io/en/st
 function best_value(study::Study)
     pyconvert(Int, study.study.directions.__len__()) > 1 && error(
         "best_value() is not defined for multi-objective studies. " *
-        "Use best_values() to get the Pareto front objective values.",
+            "Use best_values() to get the Pareto front objective values.",
     )
     return pyconvert(Float64, study.study.best_value)
 end
@@ -367,7 +367,7 @@ Return the optimization directions of the study, one per objective.
 Single-objective studies return a one-element vector.
 
 ## Arguments
-- `study::Study`: The study to query. (see [Study](@ref))
+- `study::Study`: The study to query. (see [`Study`](@ref))
 
 ## Returns
 - `Vector{String}`: Each element is "minimize" or "maximize".
@@ -385,7 +385,7 @@ are accessible via PythonCall. For single-objective studies this wraps the singl
 best trial in a vector.
 
 ## Arguments
-- `study::Study`: The study to query. (see [Study](@ref))
+- `study::Study`: The study to query. (see [`Study`](@ref))
 """
 function best_trials(study::Study)
     return Trial{false}.(pyconvert(Vector, study.study.best_trials))
@@ -397,7 +397,7 @@ end
 Return the objective value vectors for every Pareto-optimal trial.
 
 ## Arguments
-- `study::Study`: The study to query. (see [Study](@ref))
+- `study::Study`: The study to query. (see [`Study`](@ref))
 
 ## Returns
 - `Vector{Vector{Float64}}`: One inner vector per Pareto-optimal trial.
