@@ -23,7 +23,7 @@ For further information see the [suggest_int](https://optuna.readthedocs.io/en/s
 
 
 ## Arguments
-- `trial::Trial`: The trial to suggest the parameter for. (see [Trial](@ref))
+- `trial::Trial`: The trial to suggest the parameter for. (see [`Trial`](@ref))
 - `name::String`: The name of the parameter to suggest.
 - `low::T`: The lower bound of the range (inclusive).
 - `high::T`: The upper bound of the range (inclusive).
@@ -90,7 +90,7 @@ Suggest a float value for the given parameter name within the specified range.
 For further information see the [suggest_float](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.trial.Trial.html#optuna.trial.Trial.suggest_float) in the Optuna python documentation.
 
 ## Arguments
-- `trial::Trial`: The trial to suggest the parameter for. (see [Trial](@ref))
+- `trial::Trial`: The trial to suggest the parameter for. (see [`Trial`](@ref))
 - `name::String`: The name of the parameter to suggest.
 - `low::T`: The lower bound of the range (inclusive).
 - `high::T`: The upper bound of the range (inclusive).
@@ -165,7 +165,7 @@ Suggest a categorical value for the given parameter name from the specified choi
 For further information see the [suggest_categorical](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.trial.Trial.html#optuna.trial.Trial.suggest_categorical) in the Optuna python documentation.
 
 ## Arguments
-- `trial::Trial`: The trial to suggest the parameter for. (see [Trial](@ref))
+- `trial::Trial`: The trial to suggest the parameter for. (see [`Trial`](@ref))
 - `name::String`: The name of the parameter to suggest.
 - `choices::Union{Vector{T},Tuple{Vararg{T}}}`: The choices to suggest from.
 
@@ -208,7 +208,7 @@ Suggest a categorical value for the given parameter name from the specified choi
 For further information see the [suggest_categorical](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.trial.Trial.html#optuna.trial.Trial.suggest_categorical) in the Optuna python documentation.
 
 ## Arguments
-- `trial::Trial`: The trial to suggest the parameter for. (see [Trial](@ref))
+- `trial::Trial`: The trial to suggest the parameter for. (see [`Trial`](@ref))
 - `name::String`: The name of the parameter to suggest.
 - `choices::Union{Vector{T},Tuple{Vararg{T}}}`: The choices to suggest from.
 
@@ -263,7 +263,9 @@ function _suggest_fixed_categorical(
             value == _categorical_choice_key(i, choice) &&
             return choice
     end
-    throw(ArgumentError("FixedTrial parameter `$name` is not one of the provided choices."))
+    return throw(
+        ArgumentError("FixedTrial parameter `$name` is not one of the provided choices.")
+    )
 end
 
 """
@@ -277,7 +279,7 @@ Report an intermediate value for the given trial at a specific step.
 For further information see the [report](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.trial.Trial.html#optuna.trial.Trial.report) in the Optuna python documentation.
 
 ## Arguments
-- `trial::Trial`: The trial to report the value for. (see [Trial](@ref))
+- `trial::Trial`: The trial to report the value for. (see [`Trial`](@ref))
 - `value::AbstractFloat`: The intermediate value to report.
 - `step::Int`: The step at which the value is reported.
 """
@@ -301,7 +303,7 @@ Check if the given trial should be pruned based on the pruner's decision.
 For further information see the [should_prune](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.trial.Trial.html#optuna.trial.Trial.should_prune) in the Optuna python documentation.
 
 ## Arguments
-- `trial::Trial`: The trial to check for pruning. (see [Trial](@ref))
+- `trial::Trial`: The trial to check for pruning. (see [`Trial`](@ref))
 
 ## Returns
 - `Bool`: `true` if the trial should be pruned, `false` otherwise.
@@ -326,7 +328,7 @@ Set a user attribute on the given trial.
 For further information see the [set_user_attr](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.trial.Trial.html#optuna.trial.Trial.set_user_attr) in the Optuna python documentation.
 
 ## Arguments
-- `trial::Trial`: The trial to set the user attribute on. (see [Trial](@ref))
+- `trial::Trial`: The trial to set the user attribute on. (see [`Trial`](@ref))
 - `key::String`: The user attribute key.
 - `value`: The user attribute value.
 """

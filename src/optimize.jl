@@ -24,7 +24,7 @@ Uses the sampler of the study which implements the task of value suggestion base
 If the objective function returns `nothing`, the trial is pruned.
 
 ## Arguments
-- `study::Study`: [Study](@ref) that should be optimized.
+- `study::Study`: [`Study`](@ref) that should be optimized.
 - `objective::Function`: Function that takes a trial and returns a score.
 
 ## Keyword Arguments
@@ -33,7 +33,7 @@ If the objective function returns `nothing`, the trial is pruned.
 - `n_jobs::Integer=1`: Number of threads to use for optimization. If `n_jobs > 1`, multithreading is used. Note that the number of threads allocated for the process must be greater than or equal to `n_jobs` and exactly one interactive thread must be allocated for multithreading to work. You can start Julia with n threads and an interactive thread by setting the environment variable `JULIA_NUM_THREADS=n,1` or start the Julia REPL with `-t n,1`.
 
 ## Returns
-- `Study`: The optimized study. [Study](@ref)
+- `Study`: The optimized study. [`Study`](@ref)
 """
 function optimize(
     study::Study,
@@ -76,8 +76,8 @@ end
 Run the objective function with the given trial. Then, report the result of the trial to the study. If the score is `nothing`, the trial is pruned.
 
 ## Arguments
-- `study::Study`: [Study](@ref) to which the `trial` belongs.
-- `trial::Trial`: The trial for which the parameters are suggested and the objective function is run. (see [Trial](@ref))
+- `study::Study`: [`Study`](@ref) to which the `trial` belongs.
+- `trial::Trial`: The trial for which the parameters are suggested and the objective function is run. (see [`Trial`](@ref))
 - `objective::Function`: Function that takes a trial and returns a score.
 """
 function run_trial(study::Study, trial::Trial, objective::Function)
@@ -105,7 +105,7 @@ Uses the sampler of the study which implements the task of value suggestion base
 This function works in a single-threaded way and is used when the keyword argument `n_jobs` of `optimize` is set to 1.
 
 ## Arguments
-- `study::Study`: [Study](@ref) to which the `trial` belongs.
+- `study::Study`: [`Study`](@ref) to which the `trial` belongs.
 - `objective::Function`: Function that takes a trial and returns a score.
 
 ## Keyword Arguments
@@ -113,7 +113,7 @@ This function works in a single-threaded way and is used when the keyword argume
 - `verbose::Bool=false`: If true, print information about the optimization process.
 
 ## Returns
-- `Study`: The optimized study. [Study](@ref)
+- `Study`: The optimized study. [`Study`](@ref)
 """
 function optimize_singlethreading(
     study::Study, objective::Function; n_trials::Int=100, verbose::Bool=false
@@ -146,7 +146,7 @@ Uses the sampler of the study which implements the task of value suggestion base
 This function works in a multi-threaded way and is used when the keyword argument `n_jobs` of `optimize` is set to a value greater than 1.
 
 ## Arguments
-- `study::Study`: [Study](@ref) to which the `trial` belongs.
+- `study::Study`: [`Study`](@ref) to which the `trial` belongs.
 - `objective::Function`: Function that takes a trial and returns a score.
 
 ## Keyword Arguments
@@ -154,7 +154,7 @@ This function works in a multi-threaded way and is used when the keyword argumen
 - `verbose::Bool=false`: If true, print information about the optimization process.
 
 ## Returns
-- `Study`: The optimized study. [Study](@ref)
+- `Study`: The optimized study. [`Study`](@ref)
 """
 function optimize_multithreading(
     study::Study, objective::Function; n_trials::Int=100, verbose::Bool=false
