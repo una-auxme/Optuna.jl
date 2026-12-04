@@ -295,7 +295,7 @@ For further information see the [best_trial](https://optuna.readthedocs.io/en/st
 function best_trial(study::Study)
     pyconvert(Int, study.study.directions.__len__()) > 1 && error(
         "best_trial() is not defined for multi-objective studies. " *
-            "Use best_trials() to get the Pareto front trials.",
+        "Use best_trials() to get the Pareto front trials.",
     )
     return Trial{false}(study.study.best_trial)
 end
@@ -317,7 +317,7 @@ For further information see the [best_params](https://optuna.readthedocs.io/en/s
 function best_params(study::Study)
     pyconvert(Int, study.study.directions.__len__()) > 1 && error(
         "best_params() is not defined for multi-objective studies. " *
-            "Use best_params_all() to get the parameters for all Pareto front trials.",
+        "Use best_params_all() to get the parameters for all Pareto front trials.",
     )
     return pyconvert(Dict{String,Any}, study.study.best_params)
 end
@@ -355,7 +355,7 @@ For further information see the [best_value](https://optuna.readthedocs.io/en/st
 function best_value(study::Study)
     pyconvert(Int, study.study.directions.__len__()) > 1 && error(
         "best_value() is not defined for multi-objective studies. " *
-            "Use best_values() to get the Pareto front objective values.",
+        "Use best_values() to get the Pareto front objective values.",
     )
     return pyconvert(Float64, study.study.best_value)
 end

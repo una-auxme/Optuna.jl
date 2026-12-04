@@ -263,7 +263,9 @@ function _suggest_fixed_categorical(
             value == _categorical_choice_key(i, choice) &&
             return choice
     end
-    throw(ArgumentError("FixedTrial parameter `$name` is not one of the provided choices."))
+    return throw(
+        ArgumentError("FixedTrial parameter `$name` is not one of the provided choices.")
+    )
 end
 
 """
