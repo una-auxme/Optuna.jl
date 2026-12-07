@@ -80,7 +80,7 @@ function thread_safe(f)
     lock(lk)
     try
         PythonCall.GIL.lock() do
-            res = f()
+            return res = f()
         end
     finally
         unlock(lk)

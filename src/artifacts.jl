@@ -56,8 +56,8 @@ Upload an artifact for a given trial in the study. The artifact is a .jld2 file 
 For further information see the [upload_artifact](https://optuna.readthedocs.io/en/stable/reference/artifacts.html#optuna.artifacts.upload_artifact) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to upload the artifact to. (see [Study](@ref))
-- `trial::Trial`: The trial to associate the artifact with. (see [Trial](@ref))
+- `study::Study`: The study to upload the artifact to. (see [`Study`](@ref))
+- `trial::Trial`: The trial to associate the artifact with. (see [`Trial`](@ref))
 - `data::Dict`: The data to be stored as an artifact.
 
 ## Returns
@@ -107,7 +107,7 @@ Get all artifact metadata for all trials in the given study.
 For further information see the [get_all_artifact_meta](https://optuna.readthedocs.io/en/stable/reference/artifacts.html#optuna.artifacts.get_all_artifact_meta) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to get the artifact metadata from. (see [Study](@ref))
+- `study::Study`: The study to get the artifact metadata from. (see [`Study`](@ref))
 
 ## Returns
 - `Vector{ArtifactMeta}`: List of artifact metadata of all artifacts in the study.
@@ -130,7 +130,7 @@ Get all artifact metadata for the trial in the given study.
 For further information see the [get_all_artifact_meta](https://optuna.readthedocs.io/en/stable/reference/artifacts.html#optuna.artifacts.get_all_artifact_meta) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to get the artifact metadata from. (see [Study](@ref))
+- `study::Study`: The study to get the artifact metadata from. (see [`Study`](@ref))
 - `trial`: The Julia `Trial` or Python Optuna trial to get the artifact metadata from.
 
 ## Returns
@@ -172,7 +172,7 @@ Download an artifact from a given study identified by its artifact_id and the fi
 For further information see the [download_artifact](https://optuna.readthedocs.io/en/stable/reference/artifacts.html#optuna.artifacts.download_artifact) in the Optuna python documentation.
 
 ## Arguments
-- `study::Study`: The study to download the artifact from. (see [Study](@ref))
+- `study::Study`: The study to download the artifact from. (see [`Study`](@ref))
 - `artifact_id::String`: The ID of the artifact to download.
 - `file_path::String`: The exact file path where the downloaded artifact should be stored.
 """

@@ -185,7 +185,7 @@ For further information see the [CmaEsSampler](https://optuna.readthedocs.io/en/
 - `x0::Union{Nothing,Dict{String,Any}}=nothing`: A dictionary of an initial parameter values for CMA-ES. By default, the mean of low and high for each distribution is used. Note that `x0` is sampled uniformly within the search space domain for each restart if you specify restart_strategy argument.
 - `sigma0::Union{Nothing,Float64}=nothing`: Initial standard deviation of CMA-ES. By default, `sigma0` is set to min_range / 6, where min_range denotes the minimum range of the distributions in the search space.
 - `n_startup_trials::Int=1`: The independent sampling is used instead of the CMA-ES algorithm until the given number of trials finish in the same study.
-- `independent_sampler::Union{Nothing,BaseSampler}=nothing`: A BaseSampler instance that is used for independent sampling. The parameters not contained in the relative search space are sampled by this sampler. The search space for CmaEsSampler is determined by `intersection_search_space()`. If `nothing` is specified, [RandomSampler](@ref) is used as the default.
+- `independent_sampler::Union{Nothing,BaseSampler}=nothing`: A BaseSampler instance that is used for independent sampling. The parameters not contained in the relative search space are sampled by this sampler. The search space for CmaEsSampler is determined by `intersection_search_space()`. If `nothing` is specified, [`RandomSampler`](@ref) is used as the default.
 - `warn_independent_sampling::Bool=true`: If this is `true`, a warning message is emitted when the value of a parameter is sampled by using an independent sampler. Note that the parameters of the first trial in a study are always sampled via an independent sampler, so no warning messages are emitted in this case.
 - `seed::Union{Nothing,Integer}=nothing`: A random seed for CMA-ES.
 
@@ -263,7 +263,7 @@ Multi-objective sampler using the NSGA-II algorithm.
 For further information see the [NSGAIISampler](https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.NSGAIISampler.html#optuna-samplers-nsgaiisampler) in the Optuna python documentation.
 
 ## Keyword Arguments
-- `population_size::Int=50`: Number of individuals (trials) in a generation. `population_size` must be greater than or equal to `crossover.n_parents`. For [UNDXCrossover](@ref) and [SPXCrossover](@ref), `n_parents=3`, and for the other algorithms, `n_parents=2`.
+- `population_size::Int=50`: Number of individuals (trials) in a generation. `population_size` must be greater than or equal to `crossover.n_parents`. For [`UNDXCrossover`](@ref) and [`SPXCrossover`](@ref), `n_parents=3`, and for the other algorithms, `n_parents=2`.
 - `mutation_prob::Union{Nothing,Float64}=nothing`: Probability of mutating each parameter when creating a new individual. If `nothing` is specified, the value 1.0 / len(parent_trial.params) is used where `parent_trial` is the parent trial of the target individual.
 - `crossover::Union{Nothing,BaseCrossover}=nothing`: Crossover to be applied when creating child individuals. The available crossovers are listed [here](https://optuna.readthedocs.io/en/stable/reference/samplers/nsgaii.html). `UniformCrossover` is always applied to parameters sampled from `CategoricalDistribution`, and by default for parameters sampled from other distributions unless this argument is specified. For more information on each of the crossover method, please refer to specific crossover documentation.
 - `crossover_prob::Float64=0.9`: Probability that a crossover (parameters swapping between parents) will occur when creating a new individual.
@@ -329,7 +329,7 @@ Multi-objective sampler using the NSGA-III algorithm.
 For further information see the [NSGAIIISampler](https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.NSGAIIISampler.html#optuna-samplers-nsgaiiisampler) in the Optuna python documentation.
 
 ## Keyword Arguments
-- `population_size::Int=50`: Number of individuals (trials) in a generation. `population_size` must be greater than or equal to `crossover.n_parents`. For [UNDXCrossover](@ref) and [SPXCrossover](@ref), `n_parents=3`, and for the other algorithms, `n_parents=2`.
+- `population_size::Int=50`: Number of individuals (trials) in a generation. `population_size` must be greater than or equal to `crossover.n_parents`. For [`UNDXCrossover`](@ref) and [`SPXCrossover`](@ref), `n_parents=3`, and for the other algorithms, `n_parents=2`.
 - `mutation_prob::Union{Nothing,Float64}=nothing`: Probability of mutating each parameter when creating a new individual. If `nothing` is specified, the value 1.0 / len(parent_trial.params) is used where `parent_trial` is the parent trial of the target individual.
 - `crossover::Union{Nothing,BaseCrossover}=nothing`: Crossover to be applied when creating child individuals. The available crossovers are listed [here](https://optuna.readthedocs.io/en/stable/reference/samplers/nsgaii.html). `UniformCrossover` is always applied to parameters sampled from `CategoricalDistribution`, and by default for parameters sampled from other distributions unless this argument is specified. For more information on each of the crossover method, please refer to specific crossover documentation.
 - `crossover_prob::Float64=0.9`: Probability that a crossover (parameters swapping between parents) will occur when creating a new individual.
@@ -422,7 +422,7 @@ For further information see the [QMCSampler](https://optuna.readthedocs.io/en/st
 - `qmc_type::String="sobol"`: The type of QMC sequence to be sampled. This must be one of “halton” and “sobol”. Default is “sobol”.
 - `scramble::Bool=false`: If this option is `true`, scrambling (randomization) is applied to the QMC sequences.
 - `seed::Union{Nothing,Integer}`: A seed for `QMCSampler`. This argument is used only when scramble is `true`. If this is `nothing`, the `seed` is initialized randomly. Default is `nothing`.
-- `independent_sampler::Union{Nothing,BaseSampler}=nothing`: A `BaseSampler` instance that is used for independent sampling. The first trial of the study and the parameters not contained in the relative search space are sampled by this sampler. If `nothing` is specified, [RandomSampler](@ref) is used as the default.
+- `independent_sampler::Union{Nothing,BaseSampler}=nothing`: A `BaseSampler` instance that is used for independent sampling. The first trial of the study and the parameters not contained in the relative search space are sampled by this sampler. If `nothing` is specified, [`RandomSampler`](@ref) is used as the default.
 - `warn_asynchronous_seeding::Bool=true`: If this is `true`, a warning message is emitted when the scrambling (randomization) is applied to the QMC sequence and the random seed of the sampler is not set manually.
 - `warn_independent_sampling::Bool=true`: If this is `true`, a warning message is emitted when the value of a parameter is sampled by using an independent sampler. Note that the parameters of the first trial in a study are sampled via an independent sampler in most cases, so no warning messages are emitted in such cases.
 """
